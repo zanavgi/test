@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>FLKRD DEVS App</title>
+    <style>
+        :root {
+            --primary-bg: #111827; /* Dark Blue-Gray */
+            --secondary-bg: #1F2937; /* Lighter Blue-Gray */
+            --header-bg: #1F2937;
+            --accent-color: #3B82F6; /* Blue */
+            --text-primary: #F9FAFB; /* Off-white */
+            --text-secondary: #9CA3AF; /* Gray */
+            --border-color: #374151;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            overscroll-behavior: none;
+        }
+        .app-screen {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .app-screen.hidden {
+            pointer-events: none;
+        }
+        .tab-button.active svg {
+            color: var(--accent-color);
+        }
+        .tab-button.active span {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body class="bg-black flex justify-center items-center h-screen overflow-hidden">
+
+    <div id="app-container" class="w-full max-w-md h-full flex flex-col bg-[var(--primary-bg)] text-[var(--text-primary)] shadow-2xl">
+        
+        <header id="app-header" class="flex items-center p-4 bg-[var(--header-bg)] shadow-md border-b border-[var(--border-color)] flex-shrink-0">
+            <h1 id="header-title" class="text-lg font-bold mx-auto">FLKRD DEVS</h1>
+        </header>
+
+        <main id="app-content" class="flex-1 overflow-y-auto">
+            <!-- App screens will be rendered here -->
+            <div id="home-screen" class="app-screen p-6 text-center">
+                <img src="https://assets.codepen.io/13471/flkrd-logo.png" alt="FLKRD Logo" class="w-24 h-24 mx-auto mb-4 rounded-full shadow-lg"/>
+                <h2 class="text-2xl font-bold mb-2">Welcome!</h2>
+                <p class="text-[var(--text-secondary)]">Use the AI prompt to create your app.</p>
+                <p class="text-xs text-gray-500 mt-4">e.g., "Create a simple to-do list app"</p>
+            </div>
+        </main>
+
+        <nav id="app-tab-bar" class="flex justify-around items-center p-2 bg-[var(--header-bg)] border-t border-[var(--border-color)] flex-shrink-0">
+            <!-- Tab bar buttons will be rendered here -->
+             <button data-screen="home-screen" data-title="Home" class="tab-button active flex flex-col items-center text-gray-400 p-2 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span class="text-xs mt-1">Home</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        // App logic will be injected here
+        const screens = document.querySelectorAll('.app-screen');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const headerTitle = document.getElementById('header-title');
+
+        function navigateTo(screenId, title) {
+            // Hide all screens
+            screens.forEach(screen => {
+                screen.classList.add('hidden');
+            });
+
+            // Show the target screen
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+            }
+
+            // Update header title
+            if (headerTitle) {
+                headerTitle.textContent = title;
+            }
+
+            // Update active tab state
+            tabButtons.forEach(button => {
+                if (button.dataset.screen === screenId) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+        }
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const screenId = button.dataset.screen;
+                const title = button.dataset.title;
+                if(screenId && title) {
+                    navigateTo(screenId, title);
+                }
+            });
+        });
+
+        // Initialize with the first screen
+        // navigateTo('home-screen', 'Home');
+
+    </script>
+</body>
+</html>
